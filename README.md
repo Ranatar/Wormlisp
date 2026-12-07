@@ -246,18 +246,57 @@ tools/firefox/install.sh ~/ff115
 просмотрщика: открыть `worm-viewer.html?selftest`; в заголовке окна
 появится `WORM SELFTEST PASS` или `FAIL`, на странице — таблица проверок.
 
+## Витрина на GitHub Pages
+
+GitHub Pages только раздаёт файлы, поэтому там нет ни счёта, ни живого
+режима, ни правки параметров — только просмотрщик и прогоны, записанные
+заранее. Каждый открывается по ссылке `…/?run=<id>`, список — в выпадающем
+меню; без `?run=` открывается первый прогон витрины.
+
+Состав витрины — `pages/showcase.sexp`: идентификатор прогона, конфигурация
+из `configs/` и подпись. Сборка и выкладка:
+
+```sh
+make image           # рабочие стартуют из образа
+make pages           # посчитать недостающие прогоны и собрать _site/
+make pages-publish   # выложить _site/ в ветку gh-pages и отправить на GitHub
+```
+
+`make pages` считает прогоны витрины отдельными процессами SBCL, как
+задания развёртки, но под идентификаторами из `showcase.sexp`: результат —
+`runs/<id>/`. Готовые прогоны (статус `done`) не пересчитываются;
+`WORM_PAGES_FORCE=1 make pages` пересчитывает все, `WORM_PAGES_WORKERS=2` —
+число рабочих. Затем собирается `_site/`: просмотрщик как `index.html`,
+`lib/`, `selftest-data.js`, каталоги прогонов (`meta.json`, `frames.bin`,
+`metrics.csv`) и `runs/index.json` — список с подписями. По этому файлу
+просмотрщик понимает, что сервера нет. Сервер Wormlisp на `runs/index.json`
+отвечает 404, и с него страница работает как раньше. Пять прогонов
+витрины — около 25 МБ данных и около шести минут счёта на одном ядре.
+
+`make pages-publish` (`scripts/publish-pages.sh`) кладёт содержимое `_site/`
+в ветку `gh-pages` новым коммитом поверх прежнего, не трогая рабочую копию и
+текущую ветку; в сообщении коммита — ревизия исходников. В ветке только
+витрина, без исходников. Один раз после первой выкладки на GitHub: Settings
+→ Pages → Build and deployment → Source: Deploy from a branch, ветка
+`gh-pages`, каталог `/ (root)`. Адрес витрины —
+<https://ranatar.github.io/wormlisp/>.
+
+Проверить `_site/` до выкладки можно любым статическим сервером, например
+`python3 -m http.server -d _site 8000` и <http://localhost:8000/>.
+
 ## Раскладка
 
 ```text
 worm.asd            все системы; слои — архитектура, «Модули и зависимости»
-Makefile            test, test-full, bench, image, repl, clean
+Makefile            test, test-full, bench, image, repl, pages, pages-publish, clean
 src/<система>/      worm/platform, worm/core, … worm/analysis
 src/package.lisp    фасадный пакет WORM и пакет WORM-USER
 tests/              FiveAM; tests/structure.lisp сверяет слои с архитектурой
 scripts/            init.lisp, repl.sh, repl-start.lisp, run-tests.lisp, build-image.lisp,
                     run-sweep.sh, convert-connectome.lisp, make-muscles.lisp, make-selftest.lisp,
-                    record-oracle-runs.lisp, bench.lisp
+                    record-oracle-runs.lisp, bench.lisp, make-pages.lisp, publish-pages.sh
 viewer/             worm-viewer.html, lib/ (Three.js r128), selftest-data.js
+pages/              showcase.sexp — прогоны витрины на GitHub Pages
 vendor/             библиотеки с закреплёнными коммитами
 tools/firefox/      Firefox 115 для Linux частями; tools/firefox/install.sh
 docs/               документация проекта (главная копия)

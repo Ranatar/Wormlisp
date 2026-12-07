@@ -4,12 +4,14 @@
 #   make bench      замер шага моделей, результаты в bench/
 #   make image      образ worm-image.core для REPL и рабочих процессов
 #   make repl       REPL в tmux с сервером на порту 8740 (scripts/repl.sh)
+#   make pages      витрина для GitHub Pages в _site/ (прогоны из pages/showcase.sexp)
+#   make pages-publish  выложить _site/ в ветку gh-pages и отправить на GitHub
 #   make clean      удалить образ и журналы
 
 SBCL ?= sbcl
 LISP  = $(SBCL) --noinform --non-interactive --no-sysinit --no-userinit --load scripts/init.lisp
 
-.PHONY: test test-full bench image repl clean
+.PHONY: test test-full bench image repl pages pages-publish clean
 
 test:
 	$(LISP) --load scripts/run-tests.lisp
@@ -25,6 +27,12 @@ image:
 
 repl:
 	scripts/repl.sh
+
+pages:
+	$(LISP) --load scripts/make-pages.lisp
+
+pages-publish:
+	scripts/publish-pages.sh
 
 clean:
 	rm -f worm-image.core

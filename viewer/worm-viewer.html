@@ -796,19 +796,40 @@ function showProblem(msg) {
   box.className = "on";
 }
 
+function fillRunList(list, label, current) {
+  var sel = $("runs");
+  sel.innerHTML = "<option value=''>" + label + " (" + list.length + ")…</option>";
+  list.forEach(function (e) {
+    var o = document.createElement("option");
+    o.value = (e.live ? "live:" : "run:") + e.id;
+    o.textContent = e.title ? e.title + " · " + (+e.duration).toFixed(0) + " с" :
+      (e.live ? "● " : "") + e.id + " · " + (e.model || "?") + " · " + (e.medium || "?") +
+      (e.live ? " · идёт" : " · " + (+e.duration).toFixed(1) + " с, " + e.status);
+    if (e.title) o.title = e.id + " · " + (e.model || "?") + " · " + (e.params || "?");
+    sel.appendChild(o);
+  });
+  if (current) sel.value = "run:" + current;
+  sel.hidden = false;
+}
+
 function loadRunList() {
   fetch("runs").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
-    var sel = $("runs");
-    sel.innerHTML = "<option value=''>прогоны на сервере (" + list.length + ")…</option>";
-    list.forEach(function (e) {
-      var o = document.createElement("option");
-      o.value = (e.live ? "live:" : "run:") + e.id;
-      o.textContent = (e.live ? "● " : "") + e.id + " · " + (e.model || "?") + " · " + (e.medium || "?") +
-        (e.live ? " · идёт" : " · " + (+e.duration).toFixed(1) + " с, " + e.status);
-      sel.appendChild(o);
-    });
-    sel.hidden = false;
+    fillRunList(list, "прогоны на сервере", params.get("run"));
   }).catch(function () {});
+}
+
+/* Статический режим (витрина на GitHub Pages и любой другой хостинг
+ * файлов): рядом со страницей лежит runs/index.json — список записанных
+ * прогонов с "static": true, его собирает scripts/make-pages.lisp. Сервера
+ * нет, поэтому нет и живого режима: открываются только записанные прогоны
+ * по ?run=<id>. Сервер Wormlisp на runs/index.json отвечает 404, и
+ * страница работает с ним как прежде. */
+function startStatic(index) {
+  var list = index.runs || [], id = params.get("run") || index.default || (list[0] && list[0].id);
+  $("runs").title = "Записанные прогоны";
+  fillRunList(list, "записанные прогоны", id);
+  if (id) loadFromServer(id);
+  else $("scene-note").textContent = "Записанных прогонов нет.";
 }
 
 /* ---------------------------------------------------------------------
@@ -907,9 +928,15 @@ var params = new URLSearchParams(location.search), served = /^https?:$/.test(loc
 if (params.has("selftest")) runSelftest();
 else {
   three = buildScene();
-  if (served) loadRunList();
-  if (params.has("run")) loadFromServer(params.get("run"));
-  else if (served) startLive(params.get("live"));
+  if (!served) { if (params.has("run")) loadFromServer(params.get("run")); }
+  else fetch("runs/index.json")
+    .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; }, function () { return null; })
+    .then(function (index) {
+      if (index && index.static) { startStatic(index); return; }
+      loadRunList();
+      if (params.has("run")) loadFromServer(params.get("run"));
+      else startLive(params.get("live"));
+    });
 }
 requestAnimationFrame(tick);
 </script>

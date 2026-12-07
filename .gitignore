@@ -6,3 +6,5 @@ cache/
 runs/
 jobs/
 log/
+# Витрина для GitHub Pages (make pages)
+_site/
