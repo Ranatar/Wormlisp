@@ -1,0 +1,62 @@
+{
+  "static": true,
+  "default": "level2-agar-v2",
+  "revision": "ab5be26226b6e1e47339df74ba94fb1505743e12",
+  "runs": [
+    {
+      "id": "level2-agar-v2",
+      "model": "worm-3d-proprio",
+      "medium": "agar",
+      "params": "agar-v2",
+      "frames": 1601,
+      "duration": 16.0,
+      "status": "done",
+      "started": "2026-12-07T05:47:52Z",
+      "title": "Уровень 2 · проприоцепция · агар"
+    },
+    {
+      "id": "level2-water-v2",
+      "model": "worm-3d-proprio",
+      "medium": "water",
+      "params": "water-v2",
+      "frames": 801,
+      "duration": 8.0,
+      "status": "done",
+      "started": "2026-12-07T05:49:03Z",
+      "title": "Уровень 2 · проприоцепция · вода"
+    },
+    {
+      "id": "level1-agar-v2",
+      "model": "worm-3d",
+      "medium": "agar",
+      "params": "agar-v2",
+      "frames": 501,
+      "duration": 20.0,
+      "status": "done",
+      "started": "2026-12-07T05:50:15Z",
+      "title": "Уровень 1 · генератор ритма · агар"
+    },
+    {
+      "id": "level1-water-v2",
+      "model": "worm-3d",
+      "medium": "water",
+      "params": "water-v2",
+      "frames": 801,
+      "duration": 8.0,
+      "status": "done",
+      "started": "2026-12-07T05:51:42Z",
+      "title": "Уровень 1 · генератор ритма · вода"
+    },
+    {
+      "id": "connectome-agar",
+      "model": "worm-3d-connectome",
+      "medium": "agar",
+      "params": "agar-a-v1",
+      "frames": 1201,
+      "duration": 12.0,
+      "status": "done",
+      "started": "2026-12-07T05:52:53Z",
+      "title": "Уровень 3 · коннектом · агар (наборы v1)"
+    }
+  ]
+}

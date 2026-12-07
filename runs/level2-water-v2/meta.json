@@ -1,0 +1,816 @@
+{
+  "format": 1,
+  "code": {
+    "commit": "c91a59751b70734958c5740c6fe11a97d2856870",
+    "dirty": null,
+    "sbcl": "SBCL 2.2.9.debian",
+    "codegen": 6
+  },
+  "model": {
+    "name": "worm-3d-proprio",
+    "hash": "98affbc3505c4922cd491028871dc21c",
+    "rings": 50,
+    "ringNodes": 8
+  },
+  "params": {
+    "set": "job-level2-water-v2",
+    "hash": "a8b38da62bbc2ab268d5c1648f16c7fa"
+  },
+  "units": {
+    "length": "mm",
+    "time": "s",
+    "force": "uN"
+  },
+  "medium": "water",
+  "dt": [
+    {
+      "fromStep": 0,
+      "value": 5.0e-4
+    }
+  ],
+  "frames": {
+    "every": 0.01,
+    "count": 801
+  },
+  "restarts": [],
+  "paramChanges": [],
+  "unreliable": false,
+  "started": "2026-12-07T05:49:03Z",
+  "finished": "2026-12-07T05:50:08Z",
+  "connectome": {
+    "name": "Cook et al. 2019, гермафродит, полная таблица связей",
+    "file": "anatomy/source/cook2019-herm-full-edgelist.csv",
+    "origin": "github.com/openworm/c302 f54d92d9 c302/data/herm_full_edgelist.csv (MIT)",
+    "md5": "ce7b41d170047ff88da5697da804c8a6",
+    "selection": "нервно-мышечных контактов >= 5; мотонейроны AS DA DB DD VA VB VC VD PDA PDB; командные AVA AVB AVD AVE PVC",
+    "neurons": 147
+  },
+  "topology": {
+    "rings": 50,
+    "ringNodes": 8,
+    "length": 1.0,
+    "radiusMax": 0.04
+  },
+  "muscles": [
+    {
+      "name": "mdl01",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.02,
+      "peak": 0.054375,
+      "to": 0.08875
+    },
+    {
+      "name": "mdl02",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.054375,
+      "peak": 0.08875,
+      "to": 0.123125
+    },
+    {
+      "name": "mdl03",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.08875,
+      "peak": 0.123125,
+      "to": 0.1575
+    },
+    {
+      "name": "mdl04",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.123125,
+      "peak": 0.1575,
+      "to": 0.191875
+    },
+    {
+      "name": "mdl05",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.1575,
+      "peak": 0.191875,
+      "to": 0.22625
+    },
+    {
+      "name": "mdl06",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.191875,
+      "peak": 0.22625,
+      "to": 0.260625
+    },
+    {
+      "name": "mdl07",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.22625,
+      "peak": 0.260625,
+      "to": 0.295
+    },
+    {
+      "name": "mdl08",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.260625,
+      "peak": 0.295,
+      "to": 0.329375
+    },
+    {
+      "name": "mdl09",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.295,
+      "peak": 0.329375,
+      "to": 0.36375
+    },
+    {
+      "name": "mdl10",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.329375,
+      "peak": 0.36375,
+      "to": 0.398125
+    },
+    {
+      "name": "mdl11",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.36375,
+      "peak": 0.398125,
+      "to": 0.4325
+    },
+    {
+      "name": "mdl12",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.398125,
+      "peak": 0.4325,
+      "to": 0.466875
+    },
+    {
+      "name": "mdl13",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.4325,
+      "peak": 0.466875,
+      "to": 0.50125
+    },
+    {
+      "name": "mdl14",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.466875,
+      "peak": 0.50125,
+      "to": 0.535625
+    },
+    {
+      "name": "mdl15",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.50125,
+      "peak": 0.535625,
+      "to": 0.57
+    },
+    {
+      "name": "mdl16",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.535625,
+      "peak": 0.57,
+      "to": 0.612222
+    },
+    {
+      "name": "mdl17",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.57,
+      "peak": 0.612222,
+      "to": 0.654444
+    },
+    {
+      "name": "mdl18",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.612222,
+      "peak": 0.654444,
+      "to": 0.696667
+    },
+    {
+      "name": "mdl19",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.654444,
+      "peak": 0.696667,
+      "to": 0.738889
+    },
+    {
+      "name": "mdl20",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.696667,
+      "peak": 0.738889,
+      "to": 0.781111
+    },
+    {
+      "name": "mdl21",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.738889,
+      "peak": 0.781111,
+      "to": 0.823333
+    },
+    {
+      "name": "mdl22",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.781111,
+      "peak": 0.823333,
+      "to": 0.865556
+    },
+    {
+      "name": "mdl23",
+      "quadrant": "dorsal-left",
+      "row": "medial",
+      "from": 0.823333,
+      "peak": 0.865556,
+      "to": 0.907778
+    },
+    {
+      "name": "mdl24",
+      "quadrant": "dorsal-left",
+      "row": "lateral",
+      "from": 0.865556,
+      "peak": 0.907778,
+      "to": 0.95
+    },
+    {
+      "name": "mvl01",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.02,
+      "peak": 0.054375,
+      "to": 0.08875
+    },
+    {
+      "name": "mvl02",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.054375,
+      "peak": 0.08875,
+      "to": 0.123125
+    },
+    {
+      "name": "mvl03",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.08875,
+      "peak": 0.123125,
+      "to": 0.1575
+    },
+    {
+      "name": "mvl04",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.123125,
+      "peak": 0.1575,
+      "to": 0.191875
+    },
+    {
+      "name": "mvl05",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.1575,
+      "peak": 0.191875,
+      "to": 0.22625
+    },
+    {
+      "name": "mvl06",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.191875,
+      "peak": 0.22625,
+      "to": 0.260625
+    },
+    {
+      "name": "mvl07",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.22625,
+      "peak": 0.260625,
+      "to": 0.295
+    },
+    {
+      "name": "mvl08",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.260625,
+      "peak": 0.295,
+      "to": 0.329375
+    },
+    {
+      "name": "mvl09",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.295,
+      "peak": 0.329375,
+      "to": 0.36375
+    },
+    {
+      "name": "mvl10",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.329375,
+      "peak": 0.36375,
+      "to": 0.398125
+    },
+    {
+      "name": "mvl11",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.36375,
+      "peak": 0.398125,
+      "to": 0.4325
+    },
+    {
+      "name": "mvl12",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.398125,
+      "peak": 0.4325,
+      "to": 0.466875
+    },
+    {
+      "name": "mvl13",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.4325,
+      "peak": 0.466875,
+      "to": 0.50125
+    },
+    {
+      "name": "mvl14",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.466875,
+      "peak": 0.50125,
+      "to": 0.535625
+    },
+    {
+      "name": "mvl15",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.50125,
+      "peak": 0.535625,
+      "to": 0.57
+    },
+    {
+      "name": "mvl16",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.535625,
+      "peak": 0.57,
+      "to": 0.6175
+    },
+    {
+      "name": "mvl17",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.57,
+      "peak": 0.6175,
+      "to": 0.665
+    },
+    {
+      "name": "mvl18",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.6175,
+      "peak": 0.665,
+      "to": 0.7125
+    },
+    {
+      "name": "mvl19",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.665,
+      "peak": 0.7125,
+      "to": 0.76
+    },
+    {
+      "name": "mvl20",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.7125,
+      "peak": 0.76,
+      "to": 0.8075
+    },
+    {
+      "name": "mvl21",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.76,
+      "peak": 0.8075,
+      "to": 0.855
+    },
+    {
+      "name": "mvl22",
+      "quadrant": "ventral-left",
+      "row": "lateral",
+      "from": 0.8075,
+      "peak": 0.855,
+      "to": 0.9025
+    },
+    {
+      "name": "mvl23",
+      "quadrant": "ventral-left",
+      "row": "medial",
+      "from": 0.855,
+      "peak": 0.9025,
+      "to": 0.95
+    },
+    {
+      "name": "mvr01",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.02,
+      "peak": 0.054375,
+      "to": 0.08875
+    },
+    {
+      "name": "mvr02",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.054375,
+      "peak": 0.08875,
+      "to": 0.123125
+    },
+    {
+      "name": "mvr03",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.08875,
+      "peak": 0.123125,
+      "to": 0.1575
+    },
+    {
+      "name": "mvr04",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.123125,
+      "peak": 0.1575,
+      "to": 0.191875
+    },
+    {
+      "name": "mvr05",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.1575,
+      "peak": 0.191875,
+      "to": 0.22625
+    },
+    {
+      "name": "mvr06",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.191875,
+      "peak": 0.22625,
+      "to": 0.260625
+    },
+    {
+      "name": "mvr07",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.22625,
+      "peak": 0.260625,
+      "to": 0.295
+    },
+    {
+      "name": "mvr08",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.260625,
+      "peak": 0.295,
+      "to": 0.329375
+    },
+    {
+      "name": "mvr09",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.295,
+      "peak": 0.329375,
+      "to": 0.36375
+    },
+    {
+      "name": "mvr10",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.329375,
+      "peak": 0.36375,
+      "to": 0.398125
+    },
+    {
+      "name": "mvr11",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.36375,
+      "peak": 0.398125,
+      "to": 0.4325
+    },
+    {
+      "name": "mvr12",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.398125,
+      "peak": 0.4325,
+      "to": 0.466875
+    },
+    {
+      "name": "mvr13",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.4325,
+      "peak": 0.466875,
+      "to": 0.50125
+    },
+    {
+      "name": "mvr14",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.466875,
+      "peak": 0.50125,
+      "to": 0.535625
+    },
+    {
+      "name": "mvr15",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.50125,
+      "peak": 0.535625,
+      "to": 0.57
+    },
+    {
+      "name": "mvr16",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.535625,
+      "peak": 0.57,
+      "to": 0.612222
+    },
+    {
+      "name": "mvr17",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.57,
+      "peak": 0.612222,
+      "to": 0.654444
+    },
+    {
+      "name": "mvr18",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.612222,
+      "peak": 0.654444,
+      "to": 0.696667
+    },
+    {
+      "name": "mvr19",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.654444,
+      "peak": 0.696667,
+      "to": 0.738889
+    },
+    {
+      "name": "mvr20",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.696667,
+      "peak": 0.738889,
+      "to": 0.781111
+    },
+    {
+      "name": "mvr21",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.738889,
+      "peak": 0.781111,
+      "to": 0.823333
+    },
+    {
+      "name": "mvr22",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.781111,
+      "peak": 0.823333,
+      "to": 0.865556
+    },
+    {
+      "name": "mvr23",
+      "quadrant": "ventral-right",
+      "row": "medial",
+      "from": 0.823333,
+      "peak": 0.865556,
+      "to": 0.907778
+    },
+    {
+      "name": "mvr24",
+      "quadrant": "ventral-right",
+      "row": "lateral",
+      "from": 0.865556,
+      "peak": 0.907778,
+      "to": 0.95
+    },
+    {
+      "name": "mdr01",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.02,
+      "peak": 0.054375,
+      "to": 0.08875
+    },
+    {
+      "name": "mdr02",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.054375,
+      "peak": 0.08875,
+      "to": 0.123125
+    },
+    {
+      "name": "mdr03",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.08875,
+      "peak": 0.123125,
+      "to": 0.1575
+    },
+    {
+      "name": "mdr04",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.123125,
+      "peak": 0.1575,
+      "to": 0.191875
+    },
+    {
+      "name": "mdr05",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.1575,
+      "peak": 0.191875,
+      "to": 0.22625
+    },
+    {
+      "name": "mdr06",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.191875,
+      "peak": 0.22625,
+      "to": 0.260625
+    },
+    {
+      "name": "mdr07",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.22625,
+      "peak": 0.260625,
+      "to": 0.295
+    },
+    {
+      "name": "mdr08",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.260625,
+      "peak": 0.295,
+      "to": 0.329375
+    },
+    {
+      "name": "mdr09",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.295,
+      "peak": 0.329375,
+      "to": 0.36375
+    },
+    {
+      "name": "mdr10",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.329375,
+      "peak": 0.36375,
+      "to": 0.398125
+    },
+    {
+      "name": "mdr11",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.36375,
+      "peak": 0.398125,
+      "to": 0.4325
+    },
+    {
+      "name": "mdr12",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.398125,
+      "peak": 0.4325,
+      "to": 0.466875
+    },
+    {
+      "name": "mdr13",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.4325,
+      "peak": 0.466875,
+      "to": 0.50125
+    },
+    {
+      "name": "mdr14",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.466875,
+      "peak": 0.50125,
+      "to": 0.535625
+    },
+    {
+      "name": "mdr15",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.50125,
+      "peak": 0.535625,
+      "to": 0.57
+    },
+    {
+      "name": "mdr16",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.535625,
+      "peak": 0.57,
+      "to": 0.612222
+    },
+    {
+      "name": "mdr17",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.57,
+      "peak": 0.612222,
+      "to": 0.654444
+    },
+    {
+      "name": "mdr18",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.612222,
+      "peak": 0.654444,
+      "to": 0.696667
+    },
+    {
+      "name": "mdr19",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.654444,
+      "peak": 0.696667,
+      "to": 0.738889
+    },
+    {
+      "name": "mdr20",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.696667,
+      "peak": 0.738889,
+      "to": 0.781111
+    },
+    {
+      "name": "mdr21",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.738889,
+      "peak": 0.781111,
+      "to": 0.823333
+    },
+    {
+      "name": "mdr22",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.781111,
+      "peak": 0.823333,
+      "to": 0.865556
+    },
+    {
+      "name": "mdr23",
+      "quadrant": "dorsal-right",
+      "row": "medial",
+      "from": 0.823333,
+      "peak": 0.865556,
+      "to": 0.907778
+    },
+    {
+      "name": "mdr24",
+      "quadrant": "dorsal-right",
+      "row": "lateral",
+      "from": 0.865556,
+      "peak": 0.907778,
+      "to": 0.95
+    }
+  ]
+}
