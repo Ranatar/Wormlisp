@@ -70,6 +70,8 @@
   :doc "Число проприоцептивных единиц.")
 (define-parameter rf-length      :unit nil :bounds (0 1) :live nil
   :doc "Длина рецептивного поля, доля L; веса поля считаются при сборке.")
+(define-parameter rf-offset      :unit nil :bounds (0 1) :live nil
+  :doc "Сдвиг начала поля назад от начала участка единицы, доля L (0 — участок самой единицы входит в поле).")
 (define-parameter head-sr-gain   :unit nil :bounds (0 100)
   :doc "Множитель проводимости рецептора головной единицы второго уровня.")
 (define-parameter head-adapt-gain :unit nil :bounds (0 100)

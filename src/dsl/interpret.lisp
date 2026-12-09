@@ -201,13 +201,17 @@ gap-motor-scale — у прочих (параметры, «Уровень 3»)."
   "Поле единицы UNIT: (начало конец направление) в долях L. Назад — от
 начала участка единицы к хвосту (участок самой единицы входит в поле),
 вперёд — от начала участка к голове (участок впереди, Wen 2012); длина
-rf-length. При поле вперёд у первой
+rf-length. Поле назад можно сдвинуть к хвосту на rf-offset. При поле вперёд у первой
 единицы впереди ничего нет: она — головной осциллятор с полем назад, как
 у Бойла."
   (let ((len (float (worm.params:param-value params :rf-length) 0d0))
+        (offset (float (worm.params:param-value params :rf-offset) 0d0))
         (start (/ unit units))
         (direction (worm.params:param-value params :rf-direction)))
-    (cond ((eq direction :posterior) (list start (min 1d0 (+ start len)) :posterior))
+    (cond ((eq direction :posterior)
+           ;; сдвиг rf-offset убирает из поля участок самой единицы (этап 17)
+           (let ((a (if (zerop offset) start (min 1d0 (+ start offset)))))
+             (list a (min 1d0 (+ a len)) :posterior)))
           ;; головной генератор при поле вперёд: своё поле назад длиной head-rf-length
           ((zerop unit)
            (list start (min 1d0 (+ start (float (worm.params:param-value params :head-rf-length) 0d0))) :posterior))

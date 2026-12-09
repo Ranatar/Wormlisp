@@ -49,6 +49,8 @@
   (units           12     nil            :level :estimate  :source "Boyle 2012")
   (rf-length       0.35   nil            :level :fit       :bounds (0.2 0.5)
                                          :source "этап 10; Boyle 2012: 0.5 L; Wen 2012: ~0.2 L")
+  (rf-offset       0      nil            :level :fit       :bounds (0 0.25)
+                                         :source "этап 17: 0 — своё поле с участка единицы, как у Boyle 2012")
   (head-rf-length  0.1    nil            :level :fit       :source "этап 12а")
   (head-sr-gain    1      nil            :level :fit       :source "этап 12а")
   (head-adapt-gain 0      nil            :level :fit       :source "этап 12а")
